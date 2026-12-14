@@ -1,0 +1,5 @@
+node_modules/
+src/banco/*.db
+src/banco/*.db-*
+.env
+.DS_Store
