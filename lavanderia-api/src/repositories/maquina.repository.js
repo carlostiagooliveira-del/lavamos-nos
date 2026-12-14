@@ -19,4 +19,14 @@ export const maquinaRepository = {
       .run(numero, tipo);
     return this.buscarPorId(resultado.lastInsertRowid);
   },
+
+  atualizar(id, { numero, tipo, status }) {
+    db.prepare("UPDATE maquinas SET numero = ?, tipo = ?, status = ? WHERE id = ?")
+      .run(numero, tipo, status, id);
+    return this.buscarPorId(id);
+  },
+
+  excluir(id) {
+    db.prepare("DELETE FROM maquinas WHERE id = ?").run(id);
+  },
 };
