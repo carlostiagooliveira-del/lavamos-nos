@@ -25,6 +25,8 @@ app.use((err, req, res, next) => {
   res.status(status).json({ erro: status === 500 ? "Erro interno" : err.message });
 });
 
-app.listen(3000, () => {
-  console.log("API rodando em http://localhost:3000");
+const PORTA = process.env.PORT || 3000;
+
+app.listen(PORTA, () => {
+  console.log(`API rodando em http://localhost:${PORTA}`);
 });
