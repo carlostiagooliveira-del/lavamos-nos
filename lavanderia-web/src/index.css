@@ -1,111 +1,151 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --tinta: #12355b;
+  --fundo: #e4eef5;
+  --branco: #ffffff;
+  --borda: #bcd0de;
+  --livre: #1d7a4f;
+  --em-uso: #1f6fb2;
+  --manutencao: #a34a12;
+  --erro: #a3262a;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color: var(--tinta);
+  background: var(--fundo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
+.pagina {
+  max-width: 1040px;
   margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  padding: 40px 20px 64px;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.cabecalho {
+  margin-bottom: 32px;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+.cabecalho h1 {
   margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.1;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.cabecalho p {
+  margin: 6px 0 0;
+  font-size: 1.1rem;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.mensagem {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--branco);
+}
+
+.mensagem-erro {
+  color: var(--branco);
+  background: var(--erro);
+}
+
+.maquina-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada cartão é desenhado como a frente de uma máquina */
+.maquina {
+  --cor-status: var(--livre);
+
+  padding: 16px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--branco);
+}
+
+.maquina.em_uso {
+  --cor-status: var(--em-uso);
+}
+
+.maquina.manutencao {
+  --cor-status: var(--manutencao);
+}
+
+.maquina-painel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.maquina-numero {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.maquina-status {
+  font-weight: 600;
+  color: var(--cor-status);
+}
+
+.maquina-porta {
+  width: 132px;
+  height: 132px;
+  margin: 18px auto 14px;
+  padding: 10px;
+  border: 8px solid var(--borda);
+  border-radius: 50%;
+}
+
+.maquina-tambor {
+  height: 100%;
+  border-radius: 50%;
+  background: var(--fundo);
+}
+
+.maquina.em_uso .maquina-porta {
+  border-color: var(--em-uso);
+}
+
+.maquina.em_uso .maquina-tambor {
+  background: conic-gradient(#8cc4ea, #d6eaf7, #4d9fd6, #d6eaf7, #8cc4ea);
+  animation: girar 3s linear infinite;
+}
+
+.maquina.em_uso.secadora .maquina-tambor {
+  background: conic-gradient(#f2b271, #fbe6cf, #e08a3c, #fbe6cf, #f2b271);
+}
+
+.maquina.manutencao .maquina-porta {
+  border-style: dashed;
+  border-color: var(--manutencao);
+}
+
+.maquina-tipo {
+  margin: 0;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maquina.em_uso .maquina-tambor {
+    animation: none;
+  }
 }
