@@ -16,3 +16,11 @@ async function pedir(caminho, opcoes) {
 export function listarMaquinas() {
   return pedir("/maquinas");
 }
+
+export function criarMaquina(dados) {
+  return pedir("/maquinas", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dados),
+  });
+}

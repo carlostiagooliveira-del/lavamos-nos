@@ -54,6 +54,74 @@ body {
   background: var(--erro);
 }
 
+.formulario {
+  margin-bottom: 28px;
+  padding: 20px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--branco);
+}
+
+.formulario h2 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+}
+
+.formulario-campos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+}
+
+.formulario label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.formulario input,
+.formulario select {
+  width: 170px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #6d8799;
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  background: var(--branco);
+}
+
+.formulario .mensagem {
+  margin: 16px 0 0;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--branco);
+  background: var(--tinta);
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1c4c80;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 3px solid var(--em-uso);
+  outline-offset: 2px;
+}
+
 .maquina-lista {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));

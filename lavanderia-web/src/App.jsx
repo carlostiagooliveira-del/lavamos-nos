@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import { MaquinaForm } from "./components/MaquinaForm.jsx";
 import { MaquinaLista } from "./components/MaquinaLista.jsx";
 import { Mensagem } from "./components/Mensagem.jsx";
-import { listarMaquinas } from "./services/api.js";
+import { criarMaquina, listarMaquinas } from "./services/api.js";
 
 export default function App() {
   const [maquinas, setMaquinas] = useState([]);
@@ -15,6 +16,11 @@ export default function App() {
       .finally(() => setCarregando(false));
   }, []);
 
+  async function cadastrar(dados) {
+    const nova = await criarMaquina(dados);
+    setMaquinas((atuais) => [...atuais, nova].sort((a, b) => a.numero - b.numero));
+  }
+
   return (
     <main className="pagina">
       <header className="cabecalho">
@@ -24,7 +30,12 @@ export default function App() {
 
       {carregando && <Mensagem>Carregando máquinas...</Mensagem>}
       {erro && <Mensagem tipo="erro">{erro}</Mensagem>}
-      {!carregando && !erro && <MaquinaLista maquinas={maquinas} />}
+      {!carregando && !erro && (
+        <>
+          <MaquinaForm aoCadastrar={cadastrar} />
+          <MaquinaLista maquinas={maquinas} />
+        </>
+      )}
     </main>
   );
 }
