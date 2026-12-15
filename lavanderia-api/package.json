@@ -4,7 +4,8 @@
   "description": "Sistema de gerenciamento de lavanderia Autônoma",
   "main": "src/app.js",
   "scripts": {
-    "dev": "node --watch src/app.js"
+    "dev": "node --watch src/app.js",
+    "popular": "node src/banco/popular.js"
   },
   "keywords": [],
   "author": "Tiago Oliveira",
