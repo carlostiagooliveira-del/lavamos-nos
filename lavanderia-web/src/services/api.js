@@ -8,6 +8,8 @@ async function pedir(caminho, opcoes) {
     throw new Error("Não foi possível falar com a API. Confira se ela está ligada e recarregue a página.");
   }
 
+  if (resposta.status === 204) return null;
+
   const dados = await resposta.json();
   if (!resposta.ok) throw new Error(dados.erro);
   return dados;
@@ -23,4 +25,16 @@ export function criarMaquina(dados) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(dados),
   });
+}
+
+export function alterarMaquina(id, dados) {
+  return pedir(`/maquinas/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dados),
+  });
+}
+
+export function excluirMaquina(id) {
+  return pedir(`/maquinas/${id}`, { method: "DELETE" });
 }

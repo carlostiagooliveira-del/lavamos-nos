@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { MaquinaForm } from "./components/MaquinaForm.jsx";
 import { MaquinaLista } from "./components/MaquinaLista.jsx";
 import { Mensagem } from "./components/Mensagem.jsx";
-import { criarMaquina, listarMaquinas } from "./services/api.js";
+import { alterarMaquina, criarMaquina, excluirMaquina, listarMaquinas } from "./services/api.js";
 
 export default function App() {
   const [maquinas, setMaquinas] = useState([]);
@@ -21,6 +21,16 @@ export default function App() {
     setMaquinas((atuais) => [...atuais, nova].sort((a, b) => a.numero - b.numero));
   }
 
+  async function mudarStatus(id, status) {
+    const alterada = await alterarMaquina(id, { status });
+    setMaquinas((atuais) => atuais.map((maquina) => (maquina.id === id ? alterada : maquina)));
+  }
+
+  async function excluir(id) {
+    await excluirMaquina(id);
+    setMaquinas((atuais) => atuais.filter((maquina) => maquina.id !== id));
+  }
+
   return (
     <main className="pagina">
       <header className="cabecalho">
@@ -33,7 +43,7 @@ export default function App() {
       {!carregando && !erro && (
         <>
           <MaquinaForm aoCadastrar={cadastrar} />
-          <MaquinaLista maquinas={maquinas} />
+          <MaquinaLista maquinas={maquinas} aoMudarStatus={mudarStatus} aoExcluir={excluir} />
         </>
       )}
     </main>

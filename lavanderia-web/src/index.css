@@ -206,6 +206,39 @@ button:disabled {
   text-align: center;
 }
 
+.maquina-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.maquina-acoes button {
+  flex: 1 1 auto;
+  padding: 0 12px;
+}
+
+.maquina-acoes .botao-secundario {
+  border: 1px solid var(--tinta);
+  color: var(--tinta);
+  background: var(--branco);
+}
+
+.maquina-acoes .botao-excluir {
+  border: 1px solid var(--erro);
+  color: var(--erro);
+  background: var(--branco);
+}
+
+.maquina-acoes .botao-secundario:hover,
+.maquina-acoes .botao-excluir:hover {
+  background: var(--fundo);
+}
+
+.maquina .mensagem {
+  margin: 12px 0 0;
+}
+
 @keyframes girar {
   to {
     transform: rotate(360deg);
