@@ -4,6 +4,7 @@ import "./banco/conexao.js";
 import maquinaRoutes from "./routes/maquina.routes.js";
 
 const app = express();
+app.disable("x-powered-by");
 
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
