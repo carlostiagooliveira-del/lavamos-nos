@@ -1,0 +1,15 @@
+/* Telas menores */
+@media (max-width: 960px) {
+  .maquinas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .formulario { grid-template-columns: 1fr 1fr; }
+  .formulario > div, .formulario .botao { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .hero-grade { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 520px) {
+  .maquinas { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

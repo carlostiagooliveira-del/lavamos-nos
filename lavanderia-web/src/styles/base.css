@@ -1,0 +1,46 @@
+/* Visual adaptado do meu site Lavamos Nós (PUC-PR) */
+:root {
+  --tinta: #0E1B33;
+  --tinta-suave: #4A5872;
+  --azul: #1546C8;
+  --azul-escuro: #0D2F8F;
+  --azul-claro: #E6EDFC;
+  --espuma: #F5F8FC;
+  --branco: #FFFFFF;
+  --linha: #D6DEEA;
+  --aco: #DCE3EE;
+  --menta: #17806C;
+  --menta-viva: #7FE0CB;
+  --menta-claro: #DDF4EE;
+  --ambar: #9A5B05;
+  --ambar-vivo: #F2A33A;
+  --ambar-claro: #FCEFD9;
+  --cinza-claro: #ECEFF4;
+  --erro: #B3261E;
+  --erro-claro: #FDECEC;
+
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fonte-painel: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sombra: 0 1px 2px rgba(14, 27, 51, .06), 0 8px 24px rgba(14, 27, 51, .06);
+  --largura: 1120px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  line-height: 1.6;
+  color: var(--tinta);
+  background: var(--espuma);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; }
+ul { list-style: none; }
+
+:focus-visible { outline: 3px solid var(--ambar-vivo); outline-offset: 2px; border-radius: 6px; }
+
+.container { width: 100%; max-width: var(--largura); margin: 0 auto; padding: 0 20px; }
+.painel-digital { font-family: var(--fonte-painel); font-variant-numeric: tabular-nums; }

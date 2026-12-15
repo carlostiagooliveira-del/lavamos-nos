@@ -1,0 +1,18 @@
+/* LED de status: o mesmo código de cor no cartão, na legenda e no "ao vivo". */
+.led { display: inline-block; flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: #9AA6B8; }
+.led-livre { background: #20B486; box-shadow: 0 0 0 3px rgba(32, 180, 134, .18); }
+.led-em_uso { background: var(--ambar-vivo); box-shadow: 0 0 0 3px rgba(242, 163, 58, .22); }
+.led-manutencao { background: #9AA6B8; box-shadow: 0 0 0 3px rgba(154, 166, 184, .22); }
+.led-em_uso { animation: pulso 2s ease-in-out infinite; }
+@keyframes pulso { 50% { opacity: .35; } }
+
+.etiqueta {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: .2em .75em; border-radius: 999px;
+  font-size: .8rem; font-weight: 700; white-space: nowrap;
+  background: var(--cinza-claro); color: var(--tinta-suave);
+}
+.etiqueta::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.etiqueta-livre { background: var(--menta-claro); color: var(--menta); }
+.etiqueta-em_uso { background: var(--ambar-claro); color: var(--ambar); }
+.etiqueta-manutencao { background: var(--cinza-claro); color: var(--tinta-suave); }

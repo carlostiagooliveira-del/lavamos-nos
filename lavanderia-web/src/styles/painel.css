@@ -1,0 +1,33 @@
+/* Painel de máquinas */
+.painel { padding: 56px 0 72px; background: var(--branco); border-top: 1px solid var(--linha); }
+.painel h2 { margin-bottom: 24px; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; }
+
+.painel-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-bottom: 36px; }
+
+/* Controle segmentado (filtros) */
+.segmentos { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 14px; background: var(--cinza-claro); }
+.segmento {
+  padding: .5em 1.05em; border: 0; border-radius: 10px; background: transparent;
+  font: inherit; font-size: .93rem; font-weight: 600; color: var(--tinta-suave); cursor: pointer;
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+.segmento:hover { color: var(--tinta); }
+.segmento[aria-pressed="true"] { background: var(--branco); color: var(--tinta); box-shadow: 0 1px 2px rgba(14, 27, 51, .1), 0 2px 8px rgba(14, 27, 51, .06); }
+
+.legenda { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .92rem; color: var(--tinta-suave); }
+.legenda li { display: flex; align-items: center; gap: 9px; }
+.legenda strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+/* Grupos: lavadoras e secadoras */
+.grupo + .grupo { margin-top: 48px; }
+.grupo-cabecalho {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--linha);
+}
+.grupo h3 { font-size: 1.4rem; }
+.grupo-cabecalho p { font-size: .92rem; color: var(--tinta-suave); }
+.grupo-cabecalho strong { color: var(--tinta); }
+.grupo-vazio {
+  margin: 0; padding: 28px; text-align: center;
+  border: 1.5px dashed var(--linha); border-radius: 20px; background: var(--espuma); color: var(--tinta-suave);
+}

@@ -1,0 +1,5 @@
+/* Topo */
+.topo { background: var(--branco); border-bottom: 1px solid var(--linha); }
+.topo .container { display: flex; align-items: center; gap: 10px; min-height: 68px; }
+.topo p { font-size: 1.15rem; letter-spacing: -0.02em; }
+.topo strong { color: var(--azul); }

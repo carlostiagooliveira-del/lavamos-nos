@@ -1,6 +1,6 @@
 # Lavamos nós
 
-Painel para controlar as máquinas de uma lavanderia. Nele é possível cadastrar lavadoras e secadoras, iniciar e liberar o uso, colocar em manutenção e excluir.
+Painel para controlar as máquinas de uma lavanderia. Nele é possível cadastrar lavadoras e secadoras, marcar cada uma como livre, em uso ou em manutenção, e excluir.
 
 Projeto final do Módulo 1 do Curso de Formação de Programação Aplicada (FPA Labs).
 
@@ -80,8 +80,11 @@ lavanderia-api/src
   banco/          conexão, tabela e dados de exemplo
   errors/         erro com código HTTP
 lavanderia-web/src
-  components/     partes da tela
+  components/     partes da tela (JSX)
+  hooks/          lógica e estado da tela (JavaScript)
   services/       api.js, o único arquivo que chama a API
+  constants/      textos e opções da tela
+  styles/         visual, um arquivo CSS por assunto
 ```
 
 ## Uso de IA

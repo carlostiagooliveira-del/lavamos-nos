@@ -1,0 +1,20 @@
+/* Botões */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  padding: .8em 1.4em; border: 2px solid var(--azul); border-radius: 999px;
+  background: var(--azul); color: var(--branco);
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.botao:hover { background: var(--azul-escuro); border-color: var(--azul-escuro); color: var(--branco); }
+.botao:active { transform: translateY(1px); }
+.botao-contorno { background: transparent; color: var(--azul); }
+.botao-contorno:hover { background: var(--azul-claro); color: var(--azul-escuro); }
+
+.botao:disabled, .botao-texto:disabled { opacity: .55; cursor: wait; }
+.botao-texto {
+  flex: 1; min-height: 36px; border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-size: .88rem; font-weight: 600; color: var(--tinta-suave); cursor: pointer;
+}
+.botao-texto:hover { background: var(--cinza-claro); color: var(--tinta); }
+.botao-excluir:hover { background: var(--erro-claro); color: var(--erro); }

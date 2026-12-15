@@ -1,0 +1,54 @@
+/* Cartão da máquina: imita a frente do equipamento (painel com visor, porta, rodapé). */
+.maquinas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.maquina {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--branco); border: 1px solid var(--linha); border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(14, 27, 51, .04);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.maquina-livre:hover { transform: translateY(-3px); border-color: #C5D0E2; box-shadow: 0 14px 30px rgba(14, 27, 51, .09); }
+
+.maquina-painel {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  background: linear-gradient(#F8FAFD, #EEF2F7); border-bottom: 1px solid var(--linha);
+}
+.maquina-id { font-size: .78rem; color: var(--tinta-suave); }
+.maquina-id strong { font-size: .95rem; color: var(--tinta); }
+.maquina-visor {
+  margin-left: auto; min-width: 66px; padding: 4px 8px; border-radius: 6px;
+  background: var(--tinta); color: var(--menta-viva); text-align: center;
+  font-size: .86rem; letter-spacing: .06em; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .45);
+}
+.maquina-em_uso .maquina-visor { color: #FFC978; }
+.maquina-manutencao .maquina-visor { color: #5F6E88; }
+
+.maquina-corpo { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 26px 16px 16px; }
+
+.porta {
+  position: relative; width: 124px; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, #F8FAFF, var(--azul-claro) 70%);
+  border: 10px solid var(--aco);
+  box-shadow: inset 0 0 0 3px #B8C3D6, inset 0 8px 16px rgba(14, 27, 51, .12);
+}
+.porta::after {
+  content: ""; position: absolute; z-index: 2; top: 12%; left: 18%; width: 34%; height: 15%;
+  border-radius: 50%; background: rgba(255, 255, 255, .6); transform: rotate(-30deg);
+}
+.porta-agua { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: var(--azul); transition: height .6s ease; }
+.porta-roupa { position: absolute; inset: 0; }
+.porta-roupa::before, .porta-roupa::after { content: ""; position: absolute; border-radius: 45%; opacity: 0; }
+.porta-roupa::before { width: 26%; height: 18%; left: 22%; top: 58%; background: var(--menta-viva); }
+.porta-roupa::after { width: 22%; height: 22%; left: 54%; top: 62%; background: var(--ambar-vivo); }
+
+.maquina-em_uso .porta-roupa { animation: girar 3s linear infinite; }
+.maquina-em_uso .porta-roupa::before, .maquina-em_uso .porta-roupa::after { opacity: 1; }
+.maquina-lavadora.maquina-em_uso .porta-agua { height: 48%; }
+/* Secadora em uso: sem água, com o vidro aquecido. */
+.maquina-secadora.maquina-em_uso .porta { background: radial-gradient(circle at 50% 55%, #FFE7BF, #F9CB80 60%, #EDA94E); }
+.maquina-secadora.maquina-em_uso .porta-roupa::before { background: var(--branco); }
+.maquina-manutencao .porta { background: repeating-linear-gradient(45deg, var(--cinza-claro) 0 10px, #DFE4EC 10px 20px); }
+
+.maquina-detalhes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; width: 100%; }
+
+.maquina-acoes { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.maquina-acoes .botao { width: 100%; padding: .5em 1em; font-size: .92rem; }
