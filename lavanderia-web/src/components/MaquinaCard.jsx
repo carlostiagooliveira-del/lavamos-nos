@@ -1,4 +1,4 @@
-import { NOMES_STATUS, NOMES_TIPO, TEXTOS_VISOR } from "../constants/textos.js";
+import { NOMES_STATUS, NOMES_TIPO, TEXTOS_BOTAO, TEXTOS_VISOR } from "../constants/textos.js";
 import { useAcao } from "../hooks/useAcao.js";
 import { Mensagem } from "./Mensagem.jsx";
 
@@ -37,15 +37,14 @@ export function MaquinaCard({ maquina, aoMudarStatus, aoExcluir }) {
         </div>
 
         <div className="maquina-acoes">
-          {status === "livre" ? (
-            <button className="botao" disabled={ocupado} onClick={() => mudarPara("em_uso")}>
-              Marcar em uso
-            </button>
-          ) : (
-            <button className="botao botao-contorno" disabled={ocupado} onClick={() => mudarPara("livre")}>
-              Marcar como livre
-            </button>
-          )}
+          <button
+            className={status === "livre" ? "botao" : "botao botao-contorno"}
+            title={status === "livre" ? "Clique para marcar em uso" : "Clique para marcar como disponível"}
+            disabled={ocupado}
+            onClick={() => mudarPara(status === "livre" ? "em_uso" : "livre")}
+          >
+            {TEXTOS_BOTAO[status]}
+          </button>
           {status === "livre" && (
             <button className="botao-texto" disabled={ocupado} onClick={() => mudarPara("manutencao")}>
               Manutenção
