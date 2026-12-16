@@ -87,6 +87,19 @@ lavanderia-web/src
   styles/         visual, um arquivo CSS por assunto
 ```
 
+## Decisões técnicas
+
+- **Back-end em camadas:** cada arquivo tem uma função. As rotas indicam o caminho, o controller recebe o pedido e responde, o service confere as regras e o repository fala com o banco. Se uma regra muda, a alteração fica no service.
+- **SQLite em vez de uma lista na memória:** a lista se perderia quando o servidor reiniciasse. O SQLite guarda os dados em um arquivo e não exige instalar um programa de banco de dados.
+- **Número repetido conferido no service e no banco:** o service responde com uma mensagem clara (409). O `UNIQUE` da tabela continua como última proteção.
+- **Chamadas à API em um só arquivo:** nenhum componente usa `fetch`. Se o endereço ou o formato da API mudar, a alteração fica no `api.js`.
+
+### O que faria diferente com mais tempo
+
+- Cadastro dos modos de lavagem e secagem.
+- Situação da máquina mudando sozinha quando o ciclo começa e termina, sem depender de um clique no painel.
+
 ## Uso de IA
 
-O front-end foi feito com ajuda de IA, com autorização do professor.
+- **Front-end:** feito com ajuda de IA, com autorização do professor.
+- **Back-end e README:** a IA foi usada como apoio, para sugerir e explicar código, revisar e ajudar a escrever este texto.
