@@ -1,3 +1,4 @@
+// TELEFONE: o único arquivo do front que liga para a API.
 const URL_API = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 async function pedir(caminho, opcoes) {

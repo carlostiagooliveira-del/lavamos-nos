@@ -1,3 +1,5 @@
+// ATENDENTE: recebe o pedido, passa para o gerente (service) e entrega a resposta.
+// Não confere regras.
 import { maquinaService } from "../services/maquina.service.js";
 
 export const maquinaController = {

@@ -1,3 +1,4 @@
+-- MODELO DA FICHA: os campos que cada máquina tem.
 CREATE TABLE IF NOT EXISTS maquinas (
   id     INTEGER PRIMARY KEY AUTOINCREMENT,
   numero INTEGER NOT NULL UNIQUE,

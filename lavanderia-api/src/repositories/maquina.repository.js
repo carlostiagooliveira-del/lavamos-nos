@@ -1,3 +1,4 @@
+// FUNCIONÁRIO DO ARMÁRIO: o único que busca e guarda as fichas das máquinas, com SQL.
 import db from "../banco/conexao.js";
 
 export const maquinaRepository = {

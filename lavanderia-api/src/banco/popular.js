@@ -1,3 +1,4 @@
+// PRIMEIRAS FICHAS: cadastra 6 máquinas de exemplo, sem duplicar.
 import db from "./conexao.js";
 
 const maquinas = [

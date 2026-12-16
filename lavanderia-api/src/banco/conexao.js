@@ -1,3 +1,4 @@
+// CHAVE DO ARMÁRIO: abre o banco e cria a tabela, se ela ainda não existir.
 import Database from "better-sqlite3";
 import { readFileSync } from "node:fs";
 

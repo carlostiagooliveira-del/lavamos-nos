@@ -1,3 +1,5 @@
+// GERENTE: confere as regras e recusa o que está errado.
+// Não fala com o cliente (sem req e res) nem abre o armário (sem SQL).
 import { maquinaRepository } from "../repositories/maquina.repository.js";
 import { AppError } from "../errors/AppError.js";
 

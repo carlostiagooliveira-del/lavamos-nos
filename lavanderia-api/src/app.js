@@ -1,3 +1,5 @@
+// PRÉDIO: abre a loja (liga o servidor) e entrega ao cliente os bilhetes de recusa.
+// Caminho de um pedido: placa (routes) -> atendente (controller) -> gerente (service) -> funcionário do armário (repository) -> armário (banco).
 import express from "express";
 import cors from "cors";
 import "./banco/conexao.js";

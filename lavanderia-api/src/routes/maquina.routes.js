@@ -1,3 +1,4 @@
+// PLACA: indica qual atendente (controller) cuida de cada pedido. Não decide nada.
 import { Router } from "express";
 import { maquinaController } from "../controllers/maquina.controller.js";
 
